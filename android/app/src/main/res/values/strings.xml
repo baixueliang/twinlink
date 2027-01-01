@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 文案规矩：标题说动作、副标题说结果。其他连接方式标明通道（投屏/同步），两个扫码不混称。 -->
+<resources>
+    <string name="app_name">TwinLink</string>
+    <string name="app_subtitle">双生</string>
+    <string name="notification_listener_label">TwinLink 通知同步</string>
+    <string name="server_notification_title">TwinLink 正在运行</string>
+    <string name="server_notification_text">等待电脑连接（仅局域网）</string>
+
+    <!-- 状态卡 + 扫码主按钮 -->
+    <string name="status_unpaired">未连接电脑</string>
+    <string name="btn_scan">扫码连接电脑</string>
+    <string name="btn_album_qr">从相册选图识别电脑二维码</string>
+    <string name="btn_album_qr_short">从相册选图识别</string>
+    <string name="scan_hint">电脑端打开 TwinLink 显示配对二维码，手机扫一下即连（同步通道）</string>
+    <string name="scan_title">扫码连接电脑</string>
+    <string name="scan_subtitle">对准电脑屏幕上的 TwinLink 配对二维码</string>
+    <string name="scan_code_hint">二维码 5 分钟有效、只能用一次</string>
+    <string name="scan_no_permission_hint">没有相机权限时，可改用相册选图</string>
+    <string name="btn_cancel">取消</string>
+
+    <!-- 首页总开关（细项在设置区） -->
+    <string name="section_master_switches">同步</string>
+    <string name="section_master_switches_sub">通知与剪贴板只同步到当前电脑</string>
+    <string name="master_notification">通知同步到电脑</string>
+    <string name="master_notification_hint">微信、验证码等通知出现在电脑上</string>
+    <string name="master_clipboard">剪贴板双向同步</string>
+    <string name="master_clipboard_hint">手机和电脑复制的内容互通</string>
+
+    <!-- 发送到电脑（统一发送框） -->
+    <string name="section_send">发送到电脑</string>
+    <string name="section_send_sub">粘贴或选择任何内容，只发给当前电脑</string>
+    <string name="send_input_hint">粘贴链接、文字、图片或文件，自动识别…</string>
+    <string name="btn_send">发送</string>
+    <string name="btn_paste_clipboard">粘贴剪贴板</string>
+    <string name="btn_pick_file">选图片/文件</string>
+    <string name="btn_retry_outbox">立即重发暂存</string>
+    <string name="btn_clear_outbox">清空暂存</string>
+
+    <!-- 连接电脑（6 种方式的手机侧角色） -->
+    <string name="section_connect">连接电脑</string>
+    <string name="section_connect_sub">打开 App 自动扫描已配对电脑并自动重新连接；第一次连接或连不上时换一种方式</string>
+    <string name="connect_scan_phone">扫描手机</string>
+    <string name="connect_scan_phone_sub">同一 Wi-Fi 下电脑能直接找到这台手机，点连接后在手机上点「允许」</string>
+    <string name="connect_app_scan">App 扫码</string>
+    <string name="connect_app_scan_sub">扫电脑端 TwinLink 的配对二维码，扫完通知/剪贴板开始同步</string>
+    <string name="connect_sync_code">输入同步码</string>
+    <string name="connect_sync_code_sub">扫不了码时，把下方同步码输到电脑上完成配对</string>
+    <string name="connect_hotspot">热点直连</string>
+    <string name="connect_hotspot_sub">无路由器时用：手机开热点，电脑连上后照常扫描/扫码连接</string>
+    <string name="connect_system_side">投屏连接在系统侧完成：手机原生扫码（开发者选项 → 无线调试 → 使用二维码配对设备）和 USB 插线都不用打开 TwinLink，按电脑端引导操作即可。</string>
+    <string name="btn_refresh_code">刷新同步码</string>
+
+    <!-- 热点直连 -->
+    <string name="btn_hotspot_start">开启热点直连</string>
+    <string name="btn_hotspot_stop">关闭热点</string>
+    <string name="hotspot_name_label">热点名称</string>
+    <string name="hotspot_password_label">热点密码</string>
+    <string name="hotspot_open_network">无密码（开放网络）</string>
+    <string name="btn_copy_hotspot">复制热点名和密码</string>
+    <string name="hotspot_manual_title">手动开热点</string>
+    <string name="hotspot_manual_sub">到系统设置打开个人热点，再把热点名和密码填回来，生成二维码给电脑扫</string>
+    <string name="btn_open_hotspot_settings">去系统设置开热点</string>
+    <string name="hotspot_manual_ssid_hint">热点名称（看系统设置）</string>
+    <string name="hotspot_manual_password_hint">热点密码（无密码留空）</string>
+    <string name="btn_hotspot_manual_show">展示这个热点</string>
+
+    <!-- 设置区（折叠）：剪贴板方向 / 白名单 / 保活 / 代理 / 二维码识别 -->
+    <string name="section_settings">设置</string>
+    <string name="section_settings_sub">保活、代理说明、二维码识别与新手引导</string>
+    <string name="settings_sync_detail">剪贴板方向</string>
+    <string name="setting_clipboard_desktop_to_phone">剪贴板：电脑 → 手机</string>
+    <string name="setting_clipboard_to_phone_hint">打开 App 时自动应用电脑剪贴板</string>
+    <string name="setting_clipboard_phone_to_desktop">剪贴板：手机 → 电脑</string>
+    <string name="setting_clipboard_to_desktop_hint">允许把手机剪贴板粘贴进发送框发到电脑</string>
+    <string name="section_whitelist">通知范围</string>
+    <string name="mode_all">全部通知</string>
+    <string name="mode_code">只同步验证码</string>
+    <string name="mode_important">只同步白名单应用</string>
+    <string name="setting_verification_always">验证码通知总是同步</string>
+    <string name="setting_verification_always_hint">白名单外应用的验证码也放行</string>
+    <string name="btn_choose_whitelist">白名单应用</string>
+
+    <!-- 保活引导 -->
+    <string name="section_keepalive">保活引导</string>
+    <string name="keepalive_notification">通知读取授权</string>
+    <string name="keepalive_autostart">开机自启动</string>
+    <string name="keepalive_autostart_hint">需手动确认：允许 TwinLink 自启动与后台运行</string>
+    <string name="keepalive_battery">电池白名单（忽略优化）</string>
+    <string name="btn_go_settings">去设置</string>
+
+    <!-- 代理说明（手机端无代理功能，同步走局域网直连） -->
+    <string name="section_proxy">代理 / VPN 诊断</string>
+    <string name="btn_vpn_recheck">重新检测</string>
+    <string name="btn_vpn_settings">VPN 设置</string>
+
+    <!-- 二维码识别结果（电脑发来的图片） -->
+    <string name="section_qr">二维码识别</string>
+    <string name="qr_result_empty">电脑发来的图片会自动存入相册；图中有二维码时，识别结果会显示在这里。</string>
+    <string name="btn_copy_qr">复制识别结果</string>
+
+    <!-- 已配对的电脑（折叠） -->
+    <string name="section_paired">已配对的电脑</string>
+    <string name="section_paired_sub">点一行设为当前电脑；每台自动检测同步状态</string>
+    <string name="paired_empty">还没有配对记录，点下方「扫码连接电脑」扫码添加。</string>
+    <string name="paired_hint">发送与同步只作用于当前电脑（上限 4 台）。</string>
+    <string name="btn_ping">立即检测</string>
+    <string name="btn_disconnect_all">全部断开</string>
+
+    <!-- 四类导航 + 同步分区 + 发图片/发文件 -->
+    <string name="nav_connect">连接</string>
+    <string name="nav_send">发送</string>
+    <string name="nav_sync">同步</string>
+    <string name="nav_settings">设置</string>
+    <string name="section_sync">同步</string>
+    <string name="section_sync_sub">通知与剪贴板只同步到当前电脑</string>
+    <string name="section_guide">新手引导</string>
+    <string name="guide_hint">三步看懂：App 扫码连接电脑、允许通知同步、发送与保活。第一次打开会自动弹出，这里可随时重新看。</string>
+    <string name="btn_replay_guide">重新看三步引导</string>
+    <string name="section_ring">找手机响铃</string>
+    <string name="ring_hint">电脑端点「找手机」时，这台手机会用闹钟铃声大声响铃并震动（静音/震动模式也出声），通知里可点「停止响铃」。先在这里试一下能不能听见。</string>
+    <string name="btn_ring_test">试响铃（15 秒）</string>
+    <string name="btn_ring_stop">停止响铃</string>
+    <string name="btn_pick_images">发图片</string>
+    <string name="btn_pick_files">发文件</string>
+    <!-- 简约化四 tab：当前电脑 / 同步状态条 / 折叠 -->
+    <string name="current_device_none">当前电脑：未连接</string>
+    <string name="channel_sync_unpaired">同步 未连接</string>
+    <string name="btn_reconnect">重新连接</string>
+    <string name="sync_fix_hint">同步未连接：点这里扫码连接电脑</string>
+    <string name="section_device_list">当前电脑</string>
+    <string name="section_device_list_sub">同一 Wi-Fi 自动找到电脑，点一行设为当前电脑</string>
+    <string name="section_methods">其他连接方式</string>
+    <string name="section_diag">连接诊断</string>
+    <string name="section_diag_sub">连不上时查一遍卡在哪一步</string>
+    <string name="btn_diag">开始诊断</string>
+    <string name="native_qr_steps">1. 手机打开「开发者选项 &gt; 无线调试」。\n2. 点「使用二维码配对设备」。\n3. 扫电脑端 TwinLink 显示的码，配对后自动连接。通知同步是另一条通道，用「App 扫码」补。</string>
+    <string name="btn_open_wireless_debug">打开无线调试</string>
+    <string name="usb_steps">1. 用数据线把手机连到电脑。\n2. 手机打开「开发者选项 &gt; USB 调试」。\n3. 手机弹窗点「允许」（勾上始终允许以后免点），电脑端自动变成已连接。同步通道没配对时，再用「App 扫码」补。</string>
+    <string name="btn_ping_short">重新检测</string>
+    <string name="section_files">文件与相册</string>
+    <string name="section_files_sub">电脑发来的文件存 Download，图片存相册 Pictures/TwinLink</string>
+    <string name="section_advanced">高级</string>
+    <string name="advanced_guide">重新看引导</string>
+    <string name="advanced_guide_sub">再看一遍三步引导：连接、同步、发送</string>
+    <string name="btn_open">打开</string>
+    <string name="advanced_reconnect">重新连接</string>
+    <string name="advanced_reconnect_sub">扫描并恢复同步通道</string>
+    <string name="btn_reconnect_short">重新连接</string>
+    <string name="advanced_disconnect">全部断开配对</string>
+    <string name="advanced_disconnect_sub">断开与全部电脑的配对，可重新扫码</string>
+    <string name="sync_master_title">同步</string>
+    <string name="btn_go_scan">去扫码</string>
+    <string name="sync_detail_title">剪贴板方向</string>
+    <string name="mirror_one_line">投屏在电脑端发起，画面和应用在电脑窗口里操作</string>
+    <string name="native_usb_one_line">投屏连不上？在电脑端选「手机原生扫码」或插 USB，细节在下方「其他连接方式」</string>
+    <string name="section_other_methods">其他连接方式</string>
+    <string name="native_qr_title">手机原生扫码（投屏）</string>
+    <string name="usb_title">USB 插线（投屏）</string>
+    <string name="fold_expand">展开</string>
+    <string name="fold_collapse">收起</string>
+    <string name="fold_go">去设置 ›</string>
+    <string name="ring_hint_short">电脑端点「找手机」时大声响铃，先试一下能不能听见</string>
+</resources>

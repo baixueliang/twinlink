@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TwinLink",
+  "version": "0.1.0",
+  "identifier": "com.twinlink.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "TwinLink 双生",
+        "width": 460,
+        "height": 720,
+        "minWidth": 380,
+        "minHeight": 560,
+        "resizable": true,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data:; style-src 'self' 'unsafe-inline'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPCACHE/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "resources/tools/": "tools/",
+      "resources/agent/": "agent/",
+      "resources/skills/": "skills/",
+      "resources/companion/": "companion/"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ]
+      },
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    },
+    "shortDescription": "TwinLink 双生：Android 投屏、文件传输与设备管理",
+    "longDescription": "TwinLink 双生把手机与 Windows 电脑连成一对：无线/USB 连接、scrcpy 投屏录屏、文件与相册传输、应用启动、快捷控制，以及让 AI Agent 操作手机的指令生成。",
+    "license": "MIT",
+    "category": "Utility"
+  }
+}

@@ -1,0 +1,21 @@
+.DS_Store
+*.apk
+*.mp4
+*.zip
+node_modules/
+dist/
+target/
+.gradle/
+build/
+local.properties
+*.keystore
+*.jks
+.env
+coverage/
+# 内部测试证据与过程截图不入库（README 截图在 docs/images/）
+test-evidence*/
+docs/screenshots/
+docs/icons/media-generation-*
+
+# soak 长稳报告（本地产物，不入库）
+tests/soak/reports/

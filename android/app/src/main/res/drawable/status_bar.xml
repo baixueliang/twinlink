@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 双通道状态条（Mac statusBar）：白 55% 底、圆角 16、白 75% 细边 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="16dp" />
+    <solid android:color="#8CFFFFFF" />
+    <stroke android:width="1dp" android:color="#BFFFFFFF" />
+</shape>

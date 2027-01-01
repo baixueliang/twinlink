@@ -1,0 +1,33 @@
+{
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "description": "TwinLink 双生 — 本地网页版前端（源自 windows/src 复用，TypeScript + Vite，由本地 Node 服务托管）",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "name": "twinlink-web",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "coverage": "vitest run --coverage",
+    "coverage:server": "node --experimental-test-coverage --test tests/server.test.mjs",
+    "dev": "vite",
+    "lint": "eslint src tests vite.config.ts eslint.config.js",
+    "stress": "node tests/stress/stress.mjs",
+    "stress:quick": "node tests/stress/stress.mjs --quick",
+    "test": "vitest run",
+    "test:all": "npm run test && npm run test:server",
+    "test:server": "node --test tests/server.test.mjs tests/companion.test.mjs tests/agent-api.test.mjs tests/user-proxy.test.mjs tests/companion-apk.test.mjs tests/mirror-stream.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

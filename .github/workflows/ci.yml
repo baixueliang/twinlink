@@ -1,0 +1,172 @@
+# TwinLink 双生 CI：四端测试流水线（不打包、不发布）。
+#
+# 分工：
+#   - 本文件 ci.yml          ：web / windows 前端 / windows Rust / macOS 的检查与测试
+#   - build-windows.yml      ：Windows NSIS/MSI 打包（保留原样，本文件不重复打包）
+#   - android.yml            ：安卓端由该工作流单独负责（单测 + APK），本文件不重复跑
+# 说明见 docs/testing.md。
+name: ci
+
+on:
+  push:
+    paths:
+      - "web/**"
+      - "windows/**"
+      - "macos/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "web/**"
+      - "windows/**"
+      - "macos/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: web（前端 + Node 后端 + 压力冒烟）
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 类型检查
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      # vitest 前端单测 + v8 覆盖率（报告进 artifact）
+      - name: 前端单测 + 覆盖率
+        run: npm run coverage
+
+      # Node 后端单测（node --test）+ 内置覆盖率统计，一步完成
+      - name: 后端单测 + 覆盖率
+        run: npm run coverage:server
+
+      # 压力冒烟：连接循环 / 文件往返 / 并发 / RSS 趋势（quick 规模）
+      - name: 压力测试（quick）
+        run: npm run stress:quick
+
+      - name: 上传覆盖率报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-web
+          path: web/coverage
+          if-no-files-found: ignore
+          retention-days: 14
+
+  windows-frontend:
+    name: windows 前端（ubuntu）
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 类型检查
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: 前端单测 + 覆盖率
+        run: npm run coverage
+
+      - name: 上传覆盖率报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-windows-frontend
+          path: windows/coverage
+          if-no-files-found: ignore
+          retention-days: 14
+
+  windows-rust:
+    name: windows Rust（cargo test + clippy，不打包）
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Rust（含 clippy）
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: 缓存 Cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: windows/src-tauri
+
+      # tauri.conf.json 引用 resources/tools/，与 build-windows.yml 一致先备齐
+      - name: 下载随包 scrcpy/adb（校验 SHA-256）
+        shell: pwsh
+        working-directory: windows
+        run: ./scripts/fetch-tools.ps1
+
+      - name: Rust 测试
+        working-directory: windows/src-tauri
+        run: cargo test
+
+      - name: Clippy
+        working-directory: windows/src-tauri
+        run: cargo clippy --all-targets -- -D warnings
+      # 打包（NSIS/MSI）不在这里做，见 build-windows.yml，避免重复出包。
+
+  macos:
+    name: macos（swiftc 构建 + 伴侣接收端自测）
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 构建 TwinLink.app（swiftc + adhoc 签名）
+        working-directory: macos
+        run: |
+          ./build.sh
+          test -x build/TwinLink.app/Contents/MacOS/TwinLink
+          codesign --verify --deep --strict build/TwinLink.app
+
+      - name: 伴侣接收端协议自测（模拟手机全链路）
+        run: python3 macos/companion-receiver/receiver.py --selftest
+
+  # 安卓端不在本文件跑：由 .github/workflows/android.yml 负责（单测 + APK 构建）。
+  ci-summary:
+    name: CI 汇总
+    runs-on: ubuntu-latest
+    needs: [web, windows-frontend, windows-rust, macos]
+    steps:
+      - name: 说明
+        run: |
+          echo "web / windows 前端 / windows Rust / macos 已通过。"
+          echo "安卓端由 android.yml 单独负责；Windows 安装包由 build-windows.yml 负责。"

@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 与 Mac 同一套 UI 标准（docs/mac-ui-standard.md）：同骨架/模块顺序/文案/令牌/
+     安卓简约化：四 tab、S 首屏/B 折叠/C 隐藏。卡片白 62% 圆角 16 内边距 14、
+     卡间距 12、页面左右边距 18；卡标题 14.5 半粗、说明 11.5–12.5；
+     触控钮高 ≥36、每页主钮高 40、导航高 40（手指尺寸，不照搬桌面 28）。
+     按钮撑满：单钮占满整行、双钮等分、三钮三等分、标签旁按钮等分剩余宽，
+     不再固定宽留空；图标无边框直接展示；输入框圆角胶囊无边框。 -->
+<resources>
+    <style name="Theme.TwinLink" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#1A73F2</item>
+        <item name="android:colorPrimaryDark">#DBEBFA</item>
+        <item name="android:colorAccent">#1A73F2</item>
+        <item name="android:windowBackground">@drawable/bg_gradient</item>
+        <item name="android:statusBarColor">#EDF5FC</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#E6F2F0</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:alertDialogTheme">@style/Theme.TwinLink.Dialog</item>
+    </style>
+
+    <!-- 卡片（Mac Card）：白 62% 磨玻璃、圆角 16、内边距 14 -->
+    <style name="GlassCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/glass_card</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <!-- 卡标题 14.5 半粗（Mac） -->
+    <style name="CardTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14.5sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">#212429</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:minHeight">20dp</item>
+    </style>
+    <!-- 大卡标题 16 粗（Mac 设备列表合并卡） -->
+    <style name="CardTitleBig" parent="CardTitle">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <!-- 说明 11.5 muted（Mac 卡副题） -->
+    <style name="CardSub">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:textColor">#73787F</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="BodyText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">#212429</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="HintText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:textColor">#73787F</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <!-- 旧分区标题样式保留给扫码页等零星引用，字号收回 Mac 量级 -->
+    <style name="SectionTitle" parent="CardTitle" />
+    <style name="SectionSubtitle" parent="CardSub" />
+    <style name="EntryTitle" parent="CardTitle" />
+
+    <!-- 胶囊钮：12.5 半粗、高 36、默认占满整行（整颗按钮可点，不止文字）。
+         单钮行 match_parent 占满；双钮/三钮行在布局里 0dp+layout_weight=1
+         等分撑满；标签旁按钮同样 0dp+weight=1 与标签等分剩余宽。
+         不再有 84/174 定宽右对齐留空。每页只有一个彩色主钮（高 40），其余中性底。 -->
+    <style name="PillButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:paddingVertical">0dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <!-- 旧「跨格定宽」样式名保留兼容引用，尺寸已改撑满（与 PillButton 同宽口径） -->
+    <style name="PillButtonSpan" parent="PillButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:minWidth">0dp</item>
+    </style>
+    <!-- 每页唯一彩色主钮：高 40 -->
+    <style name="PillButtonMain" parent="PillButtonSpan">
+        <item name="android:layout_height">40dp</item>
+    </style>
+    <style name="PillButtonMainGhost" parent="PillButtonMain">
+        <item name="android:background">@drawable/btn_ghost</item>
+        <item name="android:textColor">#212429</item>
+    </style>
+    <style name="PillButtonGhost" parent="PillButton">
+        <item name="android:background">@drawable/btn_ghost</item>
+        <item name="android:textColor">#212429</item>
+    </style>
+    <style name="PillButtonSpanGhost" parent="PillButtonSpan">
+        <item name="android:background">@drawable/btn_ghost</item>
+        <item name="android:textColor">#212429</item>
+    </style>
+    <!-- 旧按钮样式名保留（扫码页/弹窗引用），尺寸收回胶囊钮量级 -->
+    <style name="PrimaryButton" parent="PillButtonSpan" />
+    <style name="GhostButton" parent="PillButtonSpanGhost" />
+    <style name="GroupButton" parent="PillButtonGhost" />
+
+    <!-- 四类胶囊导航格：等分、13 号、高 40（手指尺寸） -->
+    <style name="NavButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingHorizontal">2dp</item>
+        <item name="android:paddingVertical">0dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:background">@drawable/nav_idle</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">#73787F</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- 输入框（Mac Field）：圆角胶囊白 75% 无边框、13 号、横 16 纵 8 -->
+    <style name="FieldInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/input_bg</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">8dp</item>
+        <item name="android:textColor">#212429</item>
+        <item name="android:textColorHint">#73787F</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="SettingRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingVertical">6dp</item>
+        <item name="android:minHeight">44dp</item>
+    </style>
+    <!-- 开关行标题（Mac SmallToggle 13 号） -->
+    <style name="ToggleTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">#212429</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="SettingSwitch">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">#212429</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:thumbTint">@color/switch_thumb</item>
+        <item name="android:trackTint">@color/switch_track</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:switchMinWidth">52dp</item>
+        <item name="android:switchPadding">0dp</item>
+        <item name="android:minHeight">36dp</item>
+    </style>
+    <style name="SettingRadio" parent="SettingSwitch">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:buttonTint">@color/control_tint</item>
+        <item name="android:paddingVertical">4dp</item>
+        <item name="android:minHeight">36dp</item>
+    </style>
+
+    <!-- 弹窗：磨玻璃 16dp 圆角底 + 胶囊按钮，与电脑端同语言 -->
+    <style name="Theme.TwinLink.Dialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorPrimary">#1A73F2</item>
+        <item name="android:colorAccent">#1A73F2</item>
+        <item name="android:textColorPrimary">#212429</item>
+        <item name="android:textColorSecondary">#73787F</item>
+        <item name="android:windowBackground">@drawable/dialog_bg</item>
+        <item name="android:buttonBarButtonStyle">@style/DialogButton</item>
+        <item name="android:borderlessButtonStyle">@style/DialogButton</item>
+    </style>
+    <style name="DialogButton" parent="@android:style/Widget.Material.Button.Borderless.Colored">
+        <item name="android:background">@drawable/btn_ghost</item>
+        <item name="android:textColor">#212429</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:paddingVertical">4dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <!-- 折叠行：整行可点、高 ≥40，右侧「展开/收起」小字 -->
+    <style name="FoldRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingVertical">6dp</item>
+    </style>
+    <style name="FoldChevron">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">#73787F</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+    <style name="RowDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">#DCE6F1</item>
+    </style>
+</resources>

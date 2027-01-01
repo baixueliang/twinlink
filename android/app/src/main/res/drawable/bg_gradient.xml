@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 浅色磨玻璃底：与 Mac 端一致的浅蓝绿渐变（#EDF5FC→#DBEBFA→#E6F2F0） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:startColor="#EDF5FC" android:centerColor="#DBEBFA" android:endColor="#E6F2F0"
+        android:angle="315" />
+</shape>

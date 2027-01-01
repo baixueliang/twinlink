@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设备行当前（Mac：蓝 10% 底 + 蓝 55% 描边、圆角 12） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="12dp" />
+    <solid android:color="#1A1A73F2" />
+    <stroke android:width="1dp" android:color="#8C1A73F2" />
+</shape>

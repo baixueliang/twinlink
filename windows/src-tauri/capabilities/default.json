@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "TwinLink 主窗口权限：核心 API、文件选择对话框、读写剪贴板（粘贴二维码/双向同步）、创建独立投屏窗口并与之互发事件。外部命令执行走 Rust 后端白名单，不开放 shell 插件。主窗口 onCloseRequested 处理后需 destroy 投屏窗，故给 allow-destroy。",
+  "identifier": "default",
+  "permissions": [
+    "core:default",
+    "core:path:default",
+    "core:event:default",
+    "core:window:default",
+    "core:webview:default",
+    "core:webview:allow-create-webview-window",
+    "core:window:allow-close",
+    "dialog:allow-open",
+    "clipboard-manager:allow-write-text",
+    "clipboard-manager:allow-read-text",
+    "clipboard-manager:allow-read-image",
+    "core:window:allow-destroy"
+  ],
+  "windows": [
+    "main"
+  ]
+}

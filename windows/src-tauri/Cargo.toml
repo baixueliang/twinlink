@@ -1,0 +1,29 @@
+[package]
+name = "twinlink"
+version = "0.1.0"
+description = "TwinLink 双生 — Android 投屏、文件传输与设备管理（Windows 版）"
+edition = "2021"
+
+[lib]
+name = "twinlink_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Networking_WinInet", "Win32_Security_Credentials", "Win32_Security_Cryptography"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

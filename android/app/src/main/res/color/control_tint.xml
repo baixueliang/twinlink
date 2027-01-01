@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 单选/勾选：选中 accentBlue #1A73F2，未选中灰字色 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="#1A73F2" />
+    <item android:color="#73787F" />
+</selector>

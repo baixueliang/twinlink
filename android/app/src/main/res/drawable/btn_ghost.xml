@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 次按钮胶囊：白 62% 磨玻璃 + 浅蓝灰细边（与 Mac 卡片同令牌） -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="#66FFFFFF" />
+            <stroke android:width="1dp" android:color="#DCE6F1" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="#E8F1FB" />
+            <stroke android:width="1dp" android:color="#B9CFE8" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="#9EFFFFFF" />
+            <stroke android:width="1dp" android:color="#C9D9EC" />
+        </shape>
+    </item>
+</selector>

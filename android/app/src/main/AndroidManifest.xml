@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 找手机响铃：震动（铃声走闹钟通道播放，无需额外权限） -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- mDNS 自动发现广播（_twinlink._tcp）需要组播 -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- 热点直连：startLocalOnlyHotspot 开本地热点（系统生成名/密码） -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- Android 13+ 开本地热点需附近设备权限；声明不用于定位 -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation" />
+    <!-- Android 12 及以下开本地热点需定位权限（仅此用途，不读取位置） -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="32" />
+    <!-- Android 9 及以下接收文件写入 Download 需要；10+ 走 MediaStore 不需要 -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <!-- 扫电脑配对二维码；无相机/拒绝授权时可改用相册选图识别 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- 保活引导：申请忽略电池优化（跳转系统设置页，用户手动确认） -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application
+        android:name=".TwinLinkApp"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.TwinLink"
+        android:usesCleartextTraffic="true"
+        android:allowBackup="false">
+        <!-- usesCleartextTraffic: 局域网 HTTP 协议（见 docs/protocol.md），仅私网地址，配对 token 鉴权 -->
+        <activity android:name=".ui.MainActivity" android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.ScanActivity" android:exported="false"
+            android:screenOrientation="portrait" />
+        <service
+            android:name=".service.NotificationSyncService"
+            android:label="@string/notification_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".service.CompanionServerService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+        <receiver android:name=".service.BootReceiver" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
+        <!-- 找手机响铃通知的停止按钮（仅本应用可触发） -->
+        <receiver android:name=".service.RingStopReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.twinlink.companion.STOP_RING" />
+            </intent-filter>
+        </receiver>
+        <!-- 连接请求通知的允许/拒绝按钮（仅本应用可触发） -->
+        <receiver android:name=".service.ConnectActionReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.twinlink.companion.CONNECT_ALLOW" />
+                <action android:name="com.twinlink.companion.CONNECT_DENY" />
+            </intent-filter>
+        </receiver>
+    </application>
+    <!-- 通知白名单选 App：查询有桌面图标的已装应用（Android 11+ 包可见性） -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+</manifest>

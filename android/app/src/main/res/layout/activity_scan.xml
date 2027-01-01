@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 扫码界面：Camera2 预览全屏 + 取景框 + 相册备选。
+     布局与 docs/screenshots/android-scan-v2.png 预览一致。 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#212429">
+
+    <TextureView android:id="@+id/cameraPreview"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:padding="18dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/scan_title" android:textSize="16sp" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:includeFontPadding="false" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/scan_subtitle" android:textSize="12.5sp"
+            android:textColor="#DCE6F1" android:layout_marginTop="4dp" android:includeFontPadding="false" />
+
+        <View android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="280dp">
+            <View android:id="@+id/scanFrame" android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/scan_frame" />
+            <!-- 扫描线：相机开着时在框内上下往返，表明正在扫（ScanActivity 启停） -->
+            <View android:id="@+id/scanLine" android:layout_width="match_parent"
+                android:layout_height="2dp" android:layout_marginHorizontal="16dp"
+                android:background="#1A73F2" android:alpha="0.85" android:visibility="invisible" />
+        </FrameLayout>
+
+        <TextView android:id="@+id/scanStatusText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center"
+            android:text="正在打开相机…" android:textSize="12.5sp"
+            android:textColor="#B9CFE8" android:layout_marginTop="16dp" android:includeFontPadding="false" />
+
+        <View android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- 双钮等分撑满整行（整颗可点、高 36），不再定宽右对齐留空 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <Button android:id="@+id/scanAlbumButton" style="@style/PillButtonSpanGhost"
+                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                android:drawableStart="@drawable/ic_photo" android:drawableTint="#1A73F2"
+                android:drawablePadding="6dp"
+                android:text="@string/btn_album_qr_short" />
+            <Button android:id="@+id/scanCancelButton" style="@style/PillButtonSpanGhost"
+                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                android:text="@string/btn_cancel" android:layout_marginStart="6dp" />
+        </LinearLayout>
+        <TextView style="@style/HintText" android:gravity="center" android:textColor="#DCE6F1"
+            android:text="@string/scan_no_permission_hint" android:layout_marginTop="14dp" />
+    </LinearLayout>
+</FrameLayout>

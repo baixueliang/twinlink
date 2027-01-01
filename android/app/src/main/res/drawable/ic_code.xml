@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Iconoir 图标「hashtag」（语义 code，与电脑三端共用映射）：MIT 许可，源自 iconoir-icons/iconoir 官方仓库，许可全文见 android/LICENSE-iconoir；颜色由 drawableTint 决定 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp" android:height="20dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M10 3L6 21" android:fillColor="#00000000"
+        android:strokeColor="#FF000000" android:strokeWidth="1.5"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M20.5 16H2.5" android:fillColor="#00000000"
+        android:strokeColor="#FF000000" android:strokeWidth="1.5"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M22 7H4" android:fillColor="#00000000"
+        android:strokeColor="#FF000000" android:strokeWidth="1.5"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M18 3L14 21" android:fillColor="#00000000"
+        android:strokeColor="#FF000000" android:strokeWidth="1.5"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

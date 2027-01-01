@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 已配对电脑「当前」行高亮：accentBlue 13% 浅蓝底，卡内容器圆角 14dp -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="14dp" />
+    <solid android:color="#DCEBFD" />
+</shape>

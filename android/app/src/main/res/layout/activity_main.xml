@@ -1,0 +1,718 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 安卓简约化（2026-12-31 方案）：四 tab 连接/发送/同步/设置，无投屏页
+     （投屏只在连接页顶部一行说明）。S 首屏、B 折叠、C 隐藏；每页一个
+     彩色主按钮（高 40），其余中性钮高 ≥36；扫码入口全 App 只有一个；
+     红色常驻按钮为 0（断开进设备行 ⋯ / 设置高级折叠，点后确认）。
+     按钮撑满（2026-12-31）：单钮占满整行、双钮等分、三钮三等分、
+     标签旁按钮与标签等分剩余宽，不再固定宽右对齐留空；整颗按钮可点
+     （触控钮高 ≥36、主钮 40）；图标无边框直接展示；输入框圆角胶囊无边框。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="18dp" android:paddingTop="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="bottom">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/app_name" android:textSize="32sp" android:textStyle="bold"
+                android:textColor="#212429" android:singleLine="true" android:includeFontPadding="false" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/app_subtitle" android:textSize="15sp"
+                android:fontFamily="sans-serif-medium" android:textColor="#73787F"
+                android:layout_marginStart="8dp" android:layout_marginBottom="3dp"
+                android:singleLine="true" android:includeFontPadding="false" />
+        </LinearLayout>
+        <TextView android:id="@+id/currentDeviceText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/current_device_none" android:textSize="13sp"
+            android:fontFamily="sans-serif-medium" android:textColor="#73787F"
+            android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"
+            android:layout_marginTop="4dp" />
+
+        <!-- 四类导航：胶囊轨道黑 6%、内边距 3、格距 2、每格等分、高 40 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="12dp"
+            android:background="@drawable/nav_track" android:padding="3dp">
+            <Button android:id="@+id/navConnect" style="@style/NavButton"
+                android:text="@string/nav_connect" android:background="@drawable/nav_selected"
+                android:textColor="#212429" android:fontFamily="sans-serif-medium" />
+            <Button android:id="@+id/navSend" style="@style/NavButton"
+                android:text="@string/nav_send" android:layout_marginStart="2dp" />
+            <Button android:id="@+id/navSync" style="@style/NavButton"
+                android:text="@string/nav_sync" android:layout_marginStart="2dp" />
+            <Button android:id="@+id/navSettings" style="@style/NavButton"
+                android:text="@string/nav_settings" android:layout_marginStart="2dp" />
+        </LinearLayout>
+
+        <!-- 同步状态条：只报状态 + 补法，永不放断开；已连接时右侧钮隐藏 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginTop="12dp"
+            android:background="@drawable/status_bar"
+            android:paddingHorizontal="12dp" android:paddingVertical="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="36dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <LinearLayout android:id="@+id/syncChannelButton"
+                    android:layout_width="0dp" android:layout_height="36dp"
+                    android:layout_weight="2" android:orientation="horizontal"
+                    android:gravity="center_vertical" android:paddingHorizontal="10dp"
+                    android:background="@drawable/channel_chip"
+                    android:clickable="true" android:focusable="true">
+                    <TextView android:id="@+id/syncChannelDot"
+                        android:layout_width="8dp" android:layout_height="wrap_content"
+                        android:text="●" android:textSize="8sp" android:textColor="#2E000000"
+                        android:gravity="center" android:includeFontPadding="false" />
+                    <TextView android:id="@+id/syncChannelText"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/channel_sync_unpaired" android:textSize="12.5sp"
+                        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp"
+                        android:autoSizeMaxTextSize="12.5sp" android:autoSizeStepGranularity="0.5sp"
+                        android:fontFamily="sans-serif-medium" android:textColor="#73787F"
+                        android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"
+                        android:gravity="center" android:layout_marginStart="4dp" />
+                    <TextView android:id="@+id/syncChannelFix"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:minWidth="33dp"
+                        android:text="去扫码" android:textSize="11sp"
+                        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9.5sp"
+                        android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="0.5sp"
+                        android:fontFamily="sans-serif-medium" android:textColor="#1A73F2"
+                        android:singleLine="true" android:layout_marginStart="3dp"
+                        android:gravity="center" android:includeFontPadding="false" />
+                </LinearLayout>
+                <Button android:id="@+id/statusActionButton" style="@style/PillButtonGhost"
+                    android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                    android:text="@string/btn_reconnect" android:layout_marginStart="8dp" />
+            </LinearLayout>
+            <TextView android:id="@+id/statusHintText" style="@style/HintText"
+                android:text="@string/sync_fix_hint" android:textSize="12sp"
+                android:fontFamily="sans-serif-medium" android:textColor="#1A73F2"
+                android:minHeight="36dp" android:gravity="center_vertical"
+                android:layout_marginTop="6dp" android:visibility="gone" />
+            <TextView android:id="@+id/statusSubText" style="@style/HintText"
+                android:layout_marginTop="6dp" />
+            <TextView android:id="@+id/lastEventText" style="@style/HintText"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <!-- ================= 连接：投屏一行说明 → 当前电脑 → 扫码（唯一入口）→ 同步码/其他方式折叠 → 诊断一行 ================= -->
+        <ScrollView android:id="@+id/pageConnectScroll"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true" android:saveEnabled="false" android:scrollbars="none">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp" android:paddingTop="12dp" android:paddingBottom="10dp">
+                <TextView style="@style/HintText" android:text="@string/mirror_one_line"
+                    android:gravity="center" />
+                <LinearLayout style="@style/GlassCard" android:background="@drawable/glass_card_blue"
+                    android:layout_marginTop="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawableStart="@drawable/ic_connect" android:drawableTint="#1A73F2"
+                            android:drawablePadding="6dp" style="@style/CardTitleBig"
+                            android:text="@string/section_device_list" />
+                        <Button android:id="@+id/pingButton"
+                            android:layout_width="36dp" android:layout_height="36dp"
+                            android:minWidth="36dp" android:minHeight="0dp" android:padding="0dp"
+                            android:gravity="center" android:drawablePadding="0dp"
+                            android:background="@drawable/icon_borderless"
+                            android:drawableStart="@drawable/ic_refresh" android:drawableTint="#1A73F2"
+                            android:contentDescription="@string/btn_ping"
+                            android:stateListAnimator="@null" />
+                    </LinearLayout>
+                    <TextView style="@style/CardSub" android:text="@string/section_device_list_sub"
+                        android:paddingStart="26dp" android:layout_marginTop="4dp" />
+                    <LinearLayout android:id="@+id/desktopList" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:layout_marginTop="10dp" />
+                    <TextView android:id="@+id/desktopEmptyText" style="@style/BodyText"
+                        android:text="@string/paired_empty" android:layout_marginTop="10dp" />
+                    <TextView android:id="@+id/broadcastStatusText" style="@style/HintText"
+                        android:layout_marginTop="10dp" android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/methodsCard" style="@style/GlassCard"
+                    android:layout_marginTop="12dp">
+                    <TextView style="@style/CardTitle" android:text="@string/connect_app_scan"
+                        android:drawableStart="@drawable/ic_scan" android:drawableTint="#1A73F2"
+                        android:drawablePadding="6dp" />
+                    <TextView style="@style/CardSub" android:text="@string/connect_app_scan_sub"
+                        android:paddingStart="26dp" android:layout_marginTop="4dp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginTop="10dp">
+                        <Button android:id="@+id/albumQrButton" style="@style/PillButtonMainGhost"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_album_qr_short" />
+                        <Button android:id="@+id/entryScanButton" style="@style/PillButtonMain"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_scan" android:layout_marginStart="6dp" />
+                    </LinearLayout>
+                    <View style="@style/RowDivider" android:layout_marginTop="12dp" />
+                    <LinearLayout android:id="@+id/syncCodeToggleRow" style="@style/FoldRow"
+                        android:clickable="true" android:focusable="true">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" style="@style/ToggleTitle"
+                            android:text="@string/connect_sync_code" />
+                        <TextView android:id="@+id/syncCodeChevron" style="@style/FoldChevron"
+                            android:text="@string/fold_expand" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/panelCode" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone">
+                        <TextView style="@style/BodyText" android:text="@string/connect_sync_code_sub" />
+                        <TextView android:id="@+id/pairingCodeText" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:gravity="center"
+                            android:textSize="32sp" android:textStyle="bold" android:letterSpacing="0.2"
+                            android:textColor="#1A73F2" android:layout_marginVertical="10dp"
+                            android:includeFontPadding="false" android:paddingStart="6dp" />
+                        <TextView android:id="@+id/pairingMetaText" style="@style/HintText"
+                            android:gravity="center" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp">
+                            <Button android:id="@+id/refreshCodeButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="match_parent" android:minWidth="0dp"
+                                android:text="@string/btn_refresh_code" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView style="@style/HintText" android:text="@string/native_usb_one_line"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/GlassCard" android:layout_marginTop="12dp">
+                    <LinearLayout android:id="@+id/otherMethodsToggleRow" style="@style/FoldRow"
+                        android:clickable="true" android:focusable="true">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" style="@style/CardTitle"
+                            android:text="@string/section_other_methods" />
+                        <TextView android:id="@+id/otherMethodsChevron" style="@style/FoldChevron"
+                            android:text="@string/fold_expand" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/otherMethodsBody" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone">
+                        <TextView style="@style/ToggleTitle" android:text="@string/connect_scan_phone"
+                            android:layout_marginTop="8dp" />
+                        <TextView style="@style/BodyText" android:text="@string/connect_scan_phone_sub"
+                            android:layout_marginTop="4dp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+                            <Button android:id="@+id/scanPhonePingButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="match_parent" android:minWidth="0dp"
+                                android:text="@string/btn_ping_short" />
+                        </LinearLayout>
+                        <View style="@style/RowDivider" android:layout_marginVertical="10dp" />
+                        <TextView style="@style/ToggleTitle" android:text="@string/native_qr_title" />
+                        <TextView style="@style/BodyText" android:text="@string/native_qr_steps"
+                            android:layout_marginTop="4dp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+                            <Button android:id="@+id/openWirelessDebugButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="match_parent" android:minWidth="0dp"
+                                android:text="@string/btn_open_wireless_debug" />
+                        </LinearLayout>
+                        <View style="@style/RowDivider" android:layout_marginVertical="10dp" />
+                        <TextView style="@style/ToggleTitle" android:text="@string/usb_title" />
+                        <TextView style="@style/BodyText" android:text="@string/usb_steps"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/GlassCard" android:layout_marginTop="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/CardTitle" android:text="@string/section_diag"
+                                android:drawableStart="@drawable/ic_shield" android:drawableTint="#73787F"
+                                android:drawablePadding="6dp" />
+                            <TextView style="@style/CardSub" android:text="@string/section_diag_sub"
+                                android:paddingStart="26dp" android:layout_marginTop="4dp" />
+                        </LinearLayout>
+                        <Button android:id="@+id/diagButton" style="@style/PillButtonGhost"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_diag" android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/diagResultText" style="@style/HintText"
+                        android:layout_marginTop="8dp" android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ================= 发送：一张发送卡（文字/图片/文件 + 回执）→ 文件与相册折叠 ================= -->
+        <ScrollView android:id="@+id/pageSendScroll"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true" android:saveEnabled="false" android:scrollbars="none"
+            android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp" android:paddingTop="12dp" android:paddingBottom="10dp">
+                <LinearLayout style="@style/GlassCard">
+                    <TextView style="@style/CardTitle" android:text="@string/section_send"
+                        android:drawableStart="@drawable/ic_send" android:drawableTint="#1A73F2"
+                        android:drawablePadding="6dp" />
+                    <TextView android:id="@+id/sendTargetText" style="@style/CardSub"
+                        android:text="@string/section_send_sub"
+                        android:paddingStart="26dp" android:layout_marginTop="4dp" />
+                    <EditText android:id="@+id/sendInput" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="72dp"
+                        android:background="@drawable/input_bg_multiline"
+                        android:paddingHorizontal="16dp" android:paddingVertical="12dp"
+                        android:includeFontPadding="false"
+                        android:hint="@string/send_input_hint" android:textColor="#212429"
+                        android:textColorHint="#73787F" android:textSize="13sp"
+                        android:inputType="textMultiLine" android:gravity="top" android:scrollbars="none"
+                        android:imeOptions="actionSend" android:layout_marginTop="10dp" />
+                    <TextView android:id="@+id/sendDetectText" style="@style/HintText"
+                        android:layout_marginTop="8dp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginTop="10dp">
+                        <Button android:id="@+id/pasteClipboardButton" style="@style/PillButtonGhost"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_paste_clipboard" />
+                        <Button android:id="@+id/pickImagesButton" style="@style/PillButtonGhost"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_pick_images" android:layout_marginStart="6dp" />
+                        <Button android:id="@+id/pickFilesButton" style="@style/PillButtonGhost"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_pick_files" android:layout_marginStart="6dp" />
+                    </LinearLayout>
+                    <Button android:id="@+id/sendButton" style="@style/PillButtonMain"
+                        android:layout_width="match_parent"
+                        android:text="@string/btn_send" android:layout_marginTop="8dp" />
+                    <ProgressBar android:id="@+id/sendProgress" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:indeterminate="true"
+                        android:indeterminateTint="#1A73F2"
+                        android:visibility="gone" android:layout_marginTop="10dp" />
+                    <TextView android:id="@+id/sendStatusText" style="@style/HintText"
+                        android:layout_marginTop="8dp" android:visibility="gone" />
+                    <TextView android:id="@+id/clipboardStatusText" style="@style/HintText"
+                        android:layout_marginTop="2dp" android:visibility="gone" />
+                    <LinearLayout android:id="@+id/outboxRow" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone" android:layout_marginTop="8dp">
+                        <TextView android:id="@+id/outboxText" style="@style/BodyText"
+                            android:textColor="#B97A0F" />
+                        <LinearLayout android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+                            <Button android:id="@+id/clearOutboxButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                                android:text="@string/btn_clear_outbox" />
+                            <Button android:id="@+id/retryOutboxButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                                android:text="@string/btn_retry_outbox" android:layout_marginStart="6dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/GlassCard" android:layout_marginTop="12dp">
+                    <LinearLayout android:id="@+id/filesToggleRow" style="@style/FoldRow"
+                        android:clickable="true" android:focusable="true">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" style="@style/CardTitle"
+                            android:text="@string/section_files"
+                            android:drawableStart="@drawable/ic_doc" android:drawableTint="#73787F"
+                            android:drawablePadding="6dp" />
+                        <TextView android:id="@+id/filesChevron" style="@style/FoldChevron"
+                            android:text="@string/fold_expand" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/filesBody" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone">
+                        <TextView style="@style/CardSub" android:text="@string/section_files_sub"
+                            android:paddingStart="26dp" android:layout_marginTop="4dp" />
+                        <TextView style="@style/CardTitle" android:text="@string/section_qr"
+                            android:drawableStart="@drawable/ic_qr" android:drawableTint="#73787F"
+                            android:drawablePadding="6dp" android:layout_marginTop="12dp" />
+                        <TextView android:id="@+id/qrResultText" style="@style/BodyText"
+                            android:text="@string/qr_result_empty"
+                            android:paddingStart="26dp" android:layout_marginTop="4dp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp">
+                            <Button android:id="@+id/copyQrButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="match_parent" android:minWidth="0dp"
+                                android:text="@string/btn_copy_qr" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ================= 同步：一张清单（通知/剪贴板各一个开关，细项折叠）+ 保活状态 ================= -->
+        <ScrollView android:id="@+id/pageSyncScroll"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true" android:saveEnabled="false" android:scrollbars="none"
+            android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp" android:paddingTop="12dp" android:paddingBottom="10dp">
+                <LinearLayout style="@style/GlassCard">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="36dp"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" style="@style/CardTitle"
+                            android:text="@string/sync_master_title"
+                            android:drawableStart="@drawable/ic_sync" android:drawableTint="#1A73F2"
+                            android:drawablePadding="6dp" />
+                        <TextView android:id="@+id/syncStateChip"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="已连接" android:textSize="11sp"
+                            android:fontFamily="sans-serif-medium" android:textColor="#1E9E52"
+                            android:background="@drawable/badge_channel" android:paddingHorizontal="8dp"
+                            android:paddingVertical="3dp" android:minHeight="20dp"
+                            android:visibility="gone"
+                            android:gravity="center" android:includeFontPadding="false" />
+                        <Button android:id="@+id/syncGoScanButton" style="@style/PillButtonMain"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_go_scan" android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/syncTargetText" style="@style/CardSub"
+                        android:text="@string/section_sync_sub"
+                        android:paddingStart="26dp" android:layout_marginTop="4dp" />
+                    <LinearLayout style="@style/SettingRow" android:layout_marginTop="6dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/ToggleTitle" android:text="@string/master_notification" />
+                            <TextView style="@style/HintText" android:text="@string/master_notification_hint" />
+                        </LinearLayout>
+                        <Switch android:id="@+id/switchNotificationSync" style="@style/SettingSwitch"
+                            android:showText="false" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/notifDetailToggleRow" style="@style/FoldRow"
+                        android:clickable="true" android:focusable="true">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" style="@style/HintText"
+                            android:text="@string/section_whitelist" />
+                        <TextView android:id="@+id/notifDetailChevron" style="@style/FoldChevron"
+                            android:text="@string/fold_expand" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/notifDetailBody" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone">
+                        <RadioGroup android:id="@+id/notificationModeGroup" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:orientation="vertical">
+                            <RadioButton android:id="@+id/modeAll" style="@style/SettingRadio"
+                                android:text="@string/mode_all" />
+                            <RadioButton android:id="@+id/modeCode" style="@style/SettingRadio"
+                                android:text="@string/mode_code" />
+                            <RadioButton android:id="@+id/modeImportant" style="@style/SettingRadio"
+                                android:text="@string/mode_important" />
+                        </RadioGroup>
+                        <LinearLayout style="@style/SettingRow">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:orientation="vertical">
+                                <TextView style="@style/ToggleTitle"
+                                    android:text="@string/setting_verification_always" />
+                                <TextView style="@style/HintText"
+                                    android:text="@string/setting_verification_always_hint" />
+                            </LinearLayout>
+                            <Switch android:id="@+id/switchVerificationAlways" style="@style/SettingSwitch"
+                                android:showText="false" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+                            <Button android:id="@+id/chooseWhitelistButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="match_parent" android:minWidth="0dp"
+                                android:text="@string/btn_choose_whitelist" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View style="@style/RowDivider" />
+                    <LinearLayout style="@style/SettingRow">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/ToggleTitle" android:text="@string/master_clipboard" />
+                            <TextView style="@style/HintText" android:text="@string/master_clipboard_hint" />
+                        </LinearLayout>
+                        <Switch android:id="@+id/switchClipboardMaster" style="@style/SettingSwitch"
+                            android:showText="false" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/clipDetailToggleRow" style="@style/FoldRow"
+                        android:clickable="true" android:focusable="true">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" style="@style/HintText"
+                            android:text="@string/settings_sync_detail" />
+                        <TextView android:id="@+id/clipDetailChevron" style="@style/FoldChevron"
+                            android:text="@string/fold_expand" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/clipDetailBody" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone">
+                        <LinearLayout style="@style/SettingRow">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:orientation="vertical">
+                                <TextView style="@style/ToggleTitle"
+                                    android:text="@string/setting_clipboard_desktop_to_phone" />
+                                <TextView style="@style/HintText"
+                                    android:text="@string/setting_clipboard_to_phone_hint" />
+                            </LinearLayout>
+                            <Switch android:id="@+id/switchClipboardToPhone" style="@style/SettingSwitch"
+                                android:showText="false" />
+                        </LinearLayout>
+                        <View style="@style/RowDivider" />
+                        <LinearLayout style="@style/SettingRow">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:orientation="vertical">
+                                <TextView style="@style/ToggleTitle"
+                                    android:text="@string/setting_clipboard_phone_to_desktop" />
+                                <TextView style="@style/HintText"
+                                    android:text="@string/setting_clipboard_to_desktop_hint" />
+                            </LinearLayout>
+                            <Switch android:id="@+id/switchClipboardToDesktop" style="@style/SettingSwitch"
+                                android:showText="false" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView android:id="@+id/settingsStatusText" style="@style/HintText"
+                        android:layout_marginTop="6dp" android:visibility="gone" />
+                    <View style="@style/RowDivider" android:layout_marginTop="8dp" />
+                    <LinearLayout android:id="@+id/syncKeepaliveRow" style="@style/FoldRow"
+                        android:clickable="true" android:focusable="true">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/ToggleTitle" android:text="@string/section_keepalive" />
+                            <TextView android:id="@+id/syncKeepaliveText" style="@style/HintText" />
+                        </LinearLayout>
+                        <TextView style="@style/FoldChevron" android:text="@string/fold_go" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ================= 设置：保活置顶 → 热点 → 代理/VPN 折叠 → 高级折叠 ================= -->
+        <ScrollView android:id="@+id/pageSettingsScroll"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true" android:saveEnabled="false" android:scrollbars="none"
+            android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp" android:paddingTop="12dp" android:paddingBottom="10dp">
+                <LinearLayout style="@style/GlassCard">
+                    <TextView style="@style/CardTitle" android:text="@string/section_keepalive"
+                        android:drawableStart="@drawable/ic_shield" android:drawableTint="#1A73F2"
+                        android:drawablePadding="6dp" />
+                    <LinearLayout style="@style/SettingRow" android:layout_marginTop="6dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/ToggleTitle" android:text="@string/keepalive_notification" />
+                            <TextView android:id="@+id/notificationStatusText" style="@style/HintText" />
+                        </LinearLayout>
+                        <Button android:id="@+id/notificationSettingsButton" style="@style/PillButtonGhost"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_go_settings" android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                    <View style="@style/RowDivider" />
+                    <LinearLayout style="@style/SettingRow">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/ToggleTitle" android:text="@string/keepalive_autostart" />
+                            <TextView android:id="@+id/autostartStatusText" style="@style/HintText"
+                                android:text="@string/keepalive_autostart_hint" />
+                        </LinearLayout>
+                        <Button android:id="@+id/autostartButton" style="@style/PillButtonGhost"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_go_settings" android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                    <View style="@style/RowDivider" />
+                    <LinearLayout style="@style/SettingRow">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/ToggleTitle" android:text="@string/keepalive_battery" />
+                            <TextView android:id="@+id/batteryStatusText" style="@style/HintText" />
+                        </LinearLayout>
+                        <Button android:id="@+id/batteryButton" style="@style/PillButtonGhost"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_go_settings" android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/GlassCard" android:layout_marginTop="12dp">
+                    <TextView style="@style/CardTitle" android:text="@string/connect_hotspot"
+                        android:drawableStart="@drawable/ic_hotspot" android:drawableTint="#73787F"
+                        android:drawablePadding="6dp" />
+                    <TextView style="@style/CardSub" android:text="@string/connect_hotspot_sub"
+                        android:paddingStart="26dp" android:layout_marginTop="4dp" />
+                    <TextView android:id="@+id/hotspotStatusText" style="@style/HintText"
+                        android:layout_marginTop="6dp" />
+                    <ProgressBar android:id="@+id/hotspotProgress" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:indeterminate="true"
+                        android:indeterminateTint="#1A73F2"
+                        android:visibility="gone" android:layout_marginTop="8dp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="10dp">
+                        <Button android:id="@+id/hotspotStopButton" style="@style/PillButtonSpanGhost"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:layout_marginEnd="6dp"
+                            android:text="@string/btn_hotspot_stop" android:visibility="gone" />
+                        <Button android:id="@+id/hotspotStartButton" style="@style/PillButtonMain"
+                            android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                            android:text="@string/btn_hotspot_start" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/hotspotDetailBox" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone" android:layout_marginTop="12dp">
+                        <ImageView android:id="@+id/hotspotQrImage" android:layout_width="220dp"
+                            android:layout_height="220dp" android:layout_gravity="center_horizontal" android:scaleType="fitCenter"
+                            android:contentDescription="@string/connect_hotspot" />
+                        <TextView style="@style/HintText" android:gravity="center"
+                            android:text="电脑扫这个二维码加入热点，或在电脑 Wi-Fi 列表里选下方热点名手动加入"
+                            android:layout_marginTop="8dp" />
+                        <TextView android:id="@+id/hotspotNameText" style="@style/BodyText"
+                            android:textIsSelectable="true" android:layout_marginTop="10dp" />
+                        <TextView android:id="@+id/hotspotPasswordText" style="@style/BodyText"
+                            android:textIsSelectable="true" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+                            <Button android:id="@+id/copyHotspotButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="match_parent" android:minWidth="0dp"
+                                android:text="@string/btn_copy_hotspot" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/hotspotWarningText" style="@style/HintText"
+                            android:textColor="#B97A0F" android:layout_marginTop="10dp" />
+                        <TextView android:id="@+id/hotspotAfterJoinText" style="@style/HintText"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="10dp">
+                        <Button android:id="@+id/hotspotManualToggleButton" style="@style/PillButtonSpanGhost"
+                            android:layout_width="match_parent" android:minWidth="0dp"
+                            android:text="@string/hotspot_manual_title" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/hotspotManualBox" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone" android:layout_marginTop="10dp">
+                        <TextView style="@style/HintText" android:text="@string/hotspot_manual_sub" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+                            <Button android:id="@+id/openHotspotSettingsButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="match_parent" android:minWidth="0dp"
+                                android:text="@string/btn_open_hotspot_settings" />
+                        </LinearLayout>
+                        <EditText android:id="@+id/manualSsidInput" style="@style/FieldInput"
+                            android:hint="@string/hotspot_manual_ssid_hint"
+                            android:inputType="text" android:layout_marginTop="10dp" />
+                        <EditText android:id="@+id/manualPasswordInput" style="@style/FieldInput"
+                            android:hint="@string/hotspot_manual_password_hint"
+                            android:inputType="text" android:layout_marginTop="8dp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+                            <Button android:id="@+id/manualHotspotShowButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="match_parent" android:minWidth="0dp"
+                                android:text="@string/btn_hotspot_manual_show" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/GlassCard" android:layout_marginTop="12dp">
+                    <LinearLayout android:id="@+id/proxyToggleRow" style="@style/FoldRow"
+                        android:clickable="true" android:focusable="true">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" style="@style/CardTitle"
+                            android:text="@string/section_proxy"
+                            android:drawableStart="@drawable/ic_globe" android:drawableTint="#73787F"
+                            android:drawablePadding="6dp" />
+                        <TextView android:id="@+id/proxyChevron" style="@style/FoldChevron"
+                            android:text="@string/fold_expand" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/proxyBody" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone">
+                        <TextView android:id="@+id/vpnStatusText" style="@style/BodyText"
+                            android:layout_marginTop="4dp" />
+                        <TextView android:id="@+id/proxyGuideText" style="@style/BodyText"
+                            android:layout_marginTop="6dp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp">
+                            <Button android:id="@+id/vpnRecheckButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                                android:text="@string/btn_vpn_recheck" />
+                            <Button android:id="@+id/vpnSettingsButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                                android:text="@string/btn_vpn_settings" android:layout_marginStart="6dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/GlassCard" android:layout_marginTop="12dp">
+                    <LinearLayout android:id="@+id/advancedToggleRow" style="@style/FoldRow"
+                        android:clickable="true" android:focusable="true">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" style="@style/CardTitle"
+                            android:text="@string/section_advanced"
+                            android:drawableStart="@drawable/ic_settings" android:drawableTint="#73787F"
+                            android:drawablePadding="6dp" />
+                        <TextView android:id="@+id/advancedChevron" style="@style/FoldChevron"
+                            android:text="@string/fold_expand" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/advancedBody" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:visibility="gone">
+                        <LinearLayout style="@style/SettingRow" android:layout_marginTop="6dp">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:orientation="vertical">
+                                <TextView style="@style/ToggleTitle" android:text="@string/advanced_guide" />
+                                <TextView style="@style/HintText" android:text="@string/advanced_guide_sub" />
+                            </LinearLayout>
+                            <Button android:id="@+id/replayGuideButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                                android:text="@string/btn_open" android:layout_marginStart="8dp" />
+                        </LinearLayout>
+                        <View style="@style/RowDivider" />
+                        <LinearLayout style="@style/SettingRow">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:orientation="vertical">
+                                <TextView style="@style/ToggleTitle" android:text="@string/advanced_reconnect" />
+                                <TextView style="@style/HintText" android:text="@string/advanced_reconnect_sub" />
+                            </LinearLayout>
+                            <Button android:id="@+id/settingsReconnectButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                                android:text="@string/btn_reconnect" android:layout_marginStart="8dp" />
+                        </LinearLayout>
+                        <View style="@style/RowDivider" />
+                        <LinearLayout style="@style/SettingRow">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:orientation="vertical">
+                                <TextView style="@style/ToggleTitle" android:text="@string/section_ring" />
+                                <TextView style="@style/HintText" android:text="@string/ring_hint_short" />
+                            </LinearLayout>
+                            <Button android:id="@+id/ringTestButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                                android:text="@string/btn_ring_test" android:layout_marginStart="8dp" />
+                        </LinearLayout>
+                        <View style="@style/RowDivider" />
+                        <LinearLayout style="@style/SettingRow">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:orientation="vertical">
+                                <TextView style="@style/ToggleTitle" android:text="@string/advanced_disconnect" />
+                                <TextView style="@style/HintText" android:text="@string/advanced_disconnect_sub" />
+                            </LinearLayout>
+                            <Button android:id="@+id/settingsDisconnectButton" style="@style/PillButtonSpanGhost"
+                                android:layout_width="0dp" android:layout_weight="1" android:minWidth="0dp"
+                                android:text="@string/btn_disconnect_all" android:layout_marginStart="8dp" />
+                        </LinearLayout>
+                        <TextView style="@style/HintText" android:text="@string/guide_hint"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+</LinearLayout>
