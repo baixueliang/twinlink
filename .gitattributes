@@ -1,0 +1,9 @@
+# TwinLink 四端源码统一 LF，避免 Windows 检出转 CRLF 后源码回归测试误报
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.apk binary
+*.jar binary

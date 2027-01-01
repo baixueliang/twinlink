@@ -46,6 +46,9 @@ jobs:
 
       - name: 安装 Android SDK 组件
         uses: android-actions/setup-android@v3
+        with:
+          # v3 默认装已下线的 tools 包会直接失败，只装 platform-tools
+          packages: platform-tools
 
       - name: 安装 platform 34 / build-tools
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"

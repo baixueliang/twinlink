@@ -89,7 +89,8 @@ describe("控件修正：展开按不了 + 底部三键/侧边工具简约小一
   // UI 层无 DOM 测试环境，用源码回归守住这次修复的关键点（与 styles.css 末尾修正层对应）。
   const readSrc = async (rel: string): Promise<string> => {
     const { readFileSync } = await import("node:fs");
-    return readFileSync(new URL(rel, import.meta.url), "utf8");
+    // Windows 检出可能是 CRLF，归一化后再做源码断言
+    return readFileSync(new URL(rel, import.meta.url), "utf8").replace(/\r\n/g, "\n");
   };
   /** 取某选择器最后一条规则体（修正层在文件末尾，后写覆盖先写）。 */
   const lastRule = (css: string, selector: string): string => {

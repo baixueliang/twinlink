@@ -271,6 +271,11 @@ try {
           body: payload,
         });
         const upJson = await up.json();
+        if (size === 0) {
+          // 服务端设计：空文件 400 不落盘（server.test.mjs 同断言），这里验拒绝而非成功
+          assert(up.status === 400, `空文件应被拒 400，实际 ${up.status}`);
+          return;
+        }
         assert(up.status === 200 && upJson.size === size, `upload 异常 ${up.status}`);
         const down = await fetch(`${base}/api/file?path=${encodeURIComponent(upJson.path)}`);
         const got = Buffer.from(await down.arrayBuffer());
