@@ -1,0 +1,51 @@
+# TwinLink 官网 GitHub Pages 部署：组装静态站（根跳转页 + website/ + 截图/图标）后发布。
+# 首次启用需仓库管理员在 Settings → Pages → Source 选 GitHub Actions 一次。
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "website/**"
+      - "docs/images/**"
+      - "docs/icons/twinlink-icon.png"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 组装静态站
+        run: |
+          mkdir -p _site/website _site/docs/images _site/docs/icons
+          cp index.html _site/
+          cp website/index.html _site/website/
+          cp docs/images/*.png _site/docs/images/
+          cp docs/icons/twinlink-icon.png _site/docs/icons/
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -4,7 +4,7 @@
 
 手机与电脑，近在咫尺。TwinLink 是安卓手机与 Mac / Windows 电脑的协同工具：投屏操控、文件传输、通知与剪贴板同步。界面以 macOS 版为标准，四端（macOS / Windows / 本地网页 / 安卓伴侣）同一套设计语言，简单好看、不繁重。
 
-> 当前为私有仓库阶段：功能已在真机（vivo 安卓 + Mac + Windows）多轮回归，公开前仍在打磨。暂不做互联网远程中转；远程需求可用 Tailscale 等组网工具平替，切勿把 adb 端口映射到公网。
+> 功能已在真机（vivo 安卓 + Mac + Windows）多轮回归，持续打磨中。官网：https://baixueliang.github.io/twinlink/ 。暂不做互联网远程中转；远程需求可用 Tailscale 等组网工具平替，切勿把 adb 端口映射到公网。
 
 ## 截图
 
@@ -60,28 +60,22 @@
 
 ## 官网
 
-静态下载页在 [website/index.html](website/index.html)（零依赖单页，
-截图引用 `docs/images/`，下载按钮指向 GitHub Releases 占位）。
+官网地址：https://baixueliang.github.io/twinlink/
+（根路径自动跳转到 `website/` 下载页，截图引用 `docs/images/`，
+下载按钮指向 [GitHub Releases](https://github.com/baixueliang/twinlink/releases)。）
+
+部署方式：GitHub Pages + GitHub Actions 自动部署
+（[.github/workflows/pages.yml](.github/workflows/pages.yml)，
+推送到 `main` 且改动官网/截图时自动发布，也可在 Actions 页手动触发）。
+首次启用需仓库管理员在 **Settings → Pages → Build and deployment →
+Source** 选 **GitHub Actions** 一次，之后全自动。
+
 本地预览从仓库根起服务（相对路径引用 `docs/`，不能只 serve website 目录）：
 
 ```bash
 python3 -m http.server 8766   # 仓库根目录执行
 # 浏览器打开 http://127.0.0.1:8766/website/
 ```
-
-GitHub Pages 免费部署（待仓库公开建仓后，老板操作一次即可）：
-
-1. 仓库推上 GitHub 后，进仓库 **Settings → Pages**。
-2. **Build and deployment → Source** 选 **Deploy from a branch**，
-   Branch 选 `main`、目录选 `/ (root)`，保存。
-   （选 root 是因为官网页在 `website/` 且引用 `docs/images/` 截图；
-   Pages 会把整个仓库当静态站，官网地址为
-   `https://<用户名>.github.io/<仓库名>/website/`。）
-3. 把 `website/index.html` 里 5 处下载占位 `OWNER/REPO` 换成真实
-   仓库名，提交推送，Pages 自动更新。
-4. 各端安装包发到仓库 **Releases**，官网下载按钮即指向最新版；
-   想要根路径就是官网，可再加一个根 `index.html` 跳转到 `website/`
-   （或绑定自定义域名，Pages 设置里填域名 + DNS 加 CNAME，免费）。
 
 ## 已知限制
 

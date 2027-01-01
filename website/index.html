@@ -11,8 +11,7 @@
   截图与图标直接引用仓库 docs/images、docs/icons，不复制一份免得漂移；
   因此本地预览要从仓库根起服务（见 README「官网」一节），
   GitHub Pages 部署选 branch 根目录时本页在 /website/ 下、相对路径成立。
-  下载按钮指向 GitHub Releases 占位地址：仓库尚未公开建仓，
-  建仓后把下方 OWNER/REPO 换成真实仓库名即可（全文共 5 处，搜 OWNER）。
+  下载按钮指向 GitHub Releases：https://github.com/baixueliang/twinlink/releases
 -->
 <style>
   :root{
@@ -132,7 +131,7 @@
       <p>TwinLink 是安卓手机与 Mac / Windows 电脑的协同工具：投屏操控、文件传输、通知与剪贴板同步。四端同一套设计语言，简单好看、不繁重；局域网直连，不经云端中转。</p>
       <a class="btn btn-primary" href="#download">下载 TwinLink</a>
       <a class="btn btn-ghost" href="#features">看看功能</a>
-      <p class="note">免费开源（MIT）。当前为公开前打磨阶段，下载链接为占位，正式发布后指向 GitHub Releases。</p>
+      <p class="note">免费开源（MIT）。源码在 GitHub，安装包发布在 GitHub Releases。</p>
     </div>
     <div class="shots" aria-hidden="true">
       <img src="../docs/images/macos-connect.png" alt="" loading="lazy" />
@@ -216,34 +215,34 @@
 
   <section id="download">
     <h2>下载</h2>
-    <p class="sub">正式发布后各端安装包统一放在 GitHub Releases；下方为占位链接，建仓发布后替换仓库名即可生效。</p>
+    <p class="sub">各端安装包统一放在 GitHub Releases；首版安装包打包发布中，也可按仓库 README 从源码构建。</p>
     <div class="dl">
       <div class="card">
         <span class="tag">macOS</span>
         <h3>Mac 版</h3>
         <p>SwiftUI 原生，adb / scrcpy 随包。下载后拖入「应用程序」即可；首次打开如被系统拦截，在「系统设置 → 隐私与安全性」里允许。</p>
-        <a class="btn btn-primary" href="https://github.com/OWNER/REPO/releases/latest" rel="noopener">下载 Mac 版（占位）</a>
+        <a class="btn btn-primary" href="https://github.com/baixueliang/twinlink/releases" rel="noopener">下载 Mac 版</a>
       </div>
       <div class="card">
         <span class="tag">Windows</span>
         <h3>Windows 版</h3>
         <p>Tauri 一体投屏（WebCodecs 解码）。运行 NSIS 安装包；SmartScreen 拦截时点「更多信息 → 仍要运行」，缺 WebView2 时按引导下载。</p>
-        <a class="btn btn-primary" href="https://github.com/OWNER/REPO/releases/latest" rel="noopener">下载 Windows 版（占位）</a>
+        <a class="btn btn-primary" href="https://github.com/baixueliang/twinlink/releases" rel="noopener">下载 Windows 版</a>
       </div>
       <div class="card">
         <span class="tag">Android</span>
         <h3>安卓伴侣 APK</h3>
         <p>同步通道必需：通知 / 剪贴板同步、文件快传、扫码配对。电脑端也可一键推送安装；手动装需允许「安装未知应用」。</p>
-        <a class="btn btn-primary" href="https://github.com/OWNER/REPO/releases/latest" rel="noopener">下载安卓 APK（占位）</a>
+        <a class="btn btn-primary" href="https://github.com/baixueliang/twinlink/releases" rel="noopener">下载安卓 APK</a>
       </div>
       <div class="card">
         <span class="tag">本地网页</span>
         <h3>网页版（免安装包）</h3>
         <p>电脑装 Node 20+ 后在仓库 <code>web/</code> 目录运行 <code>npm install &amp;&amp; npm run build &amp;&amp; node server/index.mjs</code>，浏览器打开 <code>http://127.0.0.1:8765/</code>。默认只绑本机，局域网访问需访问码。</p>
-        <a class="btn btn-primary" href="https://github.com/OWNER/REPO" rel="noopener">查看源码（占位）</a>
+        <a class="btn btn-primary" href="https://github.com/baixueliang/twinlink" rel="noopener">查看源码</a>
       </div>
     </div>
-    <p class="sub" style="margin-top:16px">全部版本与更新说明：<a href="https://github.com/OWNER/REPO/releases" rel="noopener">GitHub Releases（占位）</a>。手机需开启开发者选项的无线调试（或 USB 调试）才能投屏；同步功能另装安卓伴侣并扫码配对。</p>
+    <p class="sub" style="margin-top:16px">全部版本与更新说明：<a href="https://github.com/baixueliang/twinlink/releases" rel="noopener">GitHub Releases</a>。手机需开启开发者选项的无线调试（或 USB 调试）才能投屏；同步功能另装安卓伴侣并扫码配对。</p>
   </section>
 
   <section id="limits">
@@ -253,7 +252,7 @@
       <ul class="tight">
         <li>同步与投屏是两条独立通道：投屏配对恢复不等于同步恢复，同步需手机 TwinLink App 扫同步码重新配对。</li>
         <li>网页版局域网 http 非安全上下文时浏览器不开放 WebCodecs，一体投屏会提示改用 localhost 或原生模式。</li>
-        <li>自建投屏暂无音频（原生模式录屏含声音）；双端同时投同一台手机会互抢画面。</li>
+        <li>自建投屏含手机声音（安卓 11 以上，可静音，音频失败不影响画面）；自建录屏仍无声音（原生模式录屏含声音）；双端同时投同一台手机会互抢画面。</li>
         <li>互联网远程中转暂不做：只在同一局域网（或 Tailscale 等组网）内使用，切勿把 adb 端口映射到公网。</li>
         <li>安卓后台保活受各厂商省电策略影响：锁屏后通知同步中断时，给 TwinLink 开自启动 / 后台运行再试。</li>
       </ul>
@@ -287,7 +286,7 @@
 <footer>
   <div class="wrap">
     TwinLink 双生 · 免费开源（MIT）· 手机与电脑，近在咫尺。<br />
-    本页为静态单页，无追踪、无外部请求；下载链接待仓库公开后指向 GitHub Releases。
+    本页为静态单页，无追踪、无外部请求；下载链接指向 GitHub Releases。
   </div>
 </footer>
 </body>
